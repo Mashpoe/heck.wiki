@@ -173,28 +173,28 @@ let e3 = 2 + e1
 
 Here is a list of every operator that can be overloaded:
 
-| Operator | Name                     | Definition              |
-|----------|--------------------------|-------------------------|
-| type()   | type cast                | `operator type ()`      |
-| ()       | function call            | `operator () (...)`     |
-| []       | array subscript          | `operator [] (param)`   |
-| **       | power                    | `operator ** (param)`   |
-| *        | multiplication           | `operator * (param)`    |
-| /        | division                 | `operator / (param)`    |
-| %        | modulus                  | `operator % (param)`    |
-| +        | addition                 | `operator + (param)`    |
-| -        | subtraction              | `operator - (param)`    |
-| <<       | left shift               | `operator << (param)`   |
-| >>       | right shift              | `operator >> (param)`   |
-| &        | bitwise AND              | `operator & (param)`    |
-| ^        | bitwise XOR              | `operator ^ (param)`    |
-| \|       | bitwise OR               | `operator \| (param)`   |
-| =        | assignment               | `operator = (param)`    |
-| ==       | equality                 | `operator == (param)`   |
-| <        | less than                | `operator < (param)`    |
-| <=       | less than or equal to    | `operator <= (param)`   |
-| >        | greater than             | `operator > (param)`    |
-| >=       | greater than or equal to | `operator >= (param)`   |
+| Operator | Name                     | Definition              | Position Sensitive |
+|----------|--------------------------|-------------------------|--------------------|
+| type()   | type cast                | `operator type ()`      | no                 |
+| ()       | function call            | `operator () (...)`     | no                 |
+| []       | array subscript          | `operator [] (param)`   | no                 |
+| **       | power                    | `operator ** (param)`   | yes                |
+| *        | multiplication           | `operator * (param)`    | yes                |
+| /        | division                 | `operator / (param)`    | yes                |
+| %        | modulus                  | `operator % (param)`    | yes                |
+| +        | addition                 | `operator + (param)`    | yes                |
+| -        | subtraction              | `operator - (param)`    | yes                |
+| <<       | left shift               | `operator << (param)`   | yes                |
+| >>       | right shift              | `operator >> (param)`   | yes                |
+| &        | bitwise AND              | `operator & (param)`    | yes                |
+| ^        | bitwise XOR              | `operator ^ (param)`    | yes                |
+| \|       | bitwise OR               | `operator \| (param)`   | yes                |
+| =        | assignment               | `operator = (param)`    | yes                |
+| ==       | equality                 | `operator == (param)`   | yes                |
+| <        | less than                | `operator < (param)`    | yes                |
+| <=       | less than or equal to    | `operator <= (param)`   | yes                |
+| >        | greater than             | `operator > (param)`    | yes                |
+| >=       | greater than or equal to | `operator >= (param)`   | yes                |
 
 \*Note: (...) denotes optional parameter(s)
 
