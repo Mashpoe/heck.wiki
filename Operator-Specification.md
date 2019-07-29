@@ -120,4 +120,4 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 | ^=       | assignment by bitwise XOR         | `a ^= b`    |
 | \|=      | assignment by bitwise OR          | `a \|= b`   |
 
-\*Note: In Heck, the bitwise operators `&` `^` and `|` have higher precedence than the equality operators. This is different from the precedence order in C and C++, among other languages, which has been subject to [criticism](https://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B#Criticism_of_bitwise_and_equality_operators_precedence) because it basically forces the user to put parentheses around bitwise operations in order to make any useful comparisons.
+\*Note: In Heck, the bitwise operators `&` `^` and `|` have higher precedence than the equality operators. This is different from the precedence order in C and C++ among other languages, which has been subject to [criticism](https://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B#Criticism_of_bitwise_and_equality_operators_precedence) because it basically forces the user to put parentheses around bitwise operations in order to make any useful comparisons.
