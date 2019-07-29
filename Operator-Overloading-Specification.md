@@ -1,4 +1,4 @@
-Heck aims to have powerful yet simple operator overloading. Binary operator overloads take *only one* argument and unary operator overloads take *no* arguments.
+Heck aims to have powerful yet simple operator overloading. Binary operator overloads take only *one* argument and unary operator overloads take *no* arguments.
 
 Here's an example to illustrate how this works:
 
