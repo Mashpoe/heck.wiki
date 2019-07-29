@@ -3,6 +3,7 @@ Heck supports the operators that are common among the C-alike languages. Most of
 Here is a list of every operator in Heck, grouped in order of precedence:
 
 1:
+
 | Operator | Name                              | Syntax      |
 |----------|-----------------------------------|-------------|
 | ++       | postfix increment                 | `a++`       |
@@ -14,6 +15,8 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 | .        | element selection by reference    | `a.b`       |
 
 2:
+
+|----------|-----------------------------------|-------------|
 | ++prefix | prefix increment                  | `++a`       |
 | --	   | prefix decrement                  | `--a`       |     
 | -	   | unary minus                       | `-a`        |
