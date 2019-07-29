@@ -4,26 +4,26 @@ Here's an example to illustrate how this works:
 
 ```javascript
 
-class Foo {
+class A {
     
     a = 0
     b = 0
 
-    function Foo(num a, num b) {
+    function A(num a, num b) {
         this.a = a
         this.b = b
     }
     
-    function operator+(Foo f) {
-        return Foo(a + f.a, b + f.b) // returns new Foo object
+    function operator+(A val) {
+        return A(a + val.a, b + val.b) // returns new Foo object
     }
 }
 
-let f1 = Foo(1, 2)
-let f2 = Foo(3, 4)
-let f3 = f1 + f2
+let a1 = A(1, 2)
+let a2 = A(3, 4)
+let a3 = a1 + a2
 
-print(f3.a, f3.b) // 4 6
+print(a3.a, a3.b) // 4 6
 
 ```
 
@@ -31,57 +31,57 @@ You can also include multiple overloads to target specific types:
 
 ```javascript
 
-class Bar {
+class B {
     
     value = "" // an empty string
     
-    function Bar(string value) {
+    function B(string value) {
         this.value = value
     }
     
     // operator overloads
-    function operator+(Bar b) {
-        return value + b.value
+    function operator+(B b) {
+        return B(value + b.value)
     }
     
-    function operator+(Foo f) {
-        return value + f.a + f.b
+    function operator+(A a) {
+        return B(value + a.a + a.b)
     }
     
     // generic overload
     function operator+(gen) {
-        return value + gen
+        return B(value + gen)
     }
     
 }
 
-let b1 = Bar("hello")
-let b2 = Bar("world")
-let f4 = Foo(5, 6)
+let b1 = B("hello")
+let b2 = B("world")
+let a4 = A(5, 6)
 
-let b3 = b1 + b2 + f4
+let b3 = b1 + b2 + a4
 
-print(b3.value) // helloworld11
+print(b3.value) // helloworld56
 
 // calls the generic operator overload
-let b4 = b1 + 56 + "baz"
+let b4 = b1 + 11 + "foo"
 
-print(b4.value) // hello56baz
+print(b4.value) // hello11foo
 
 ```
 
-Operator overloads can also be position sensitive. In the above example, adding a number to a `Bar` object gives the same result no matter what order you put them in:
+Operator overloads can also be position sensitive. In the above example, adding a number and a `Bar` object gives the same result no matter what order you put them in:
 
 ```javascript
 
-let bar1 = Bar("hunter")
+let a = Bar("hunter")
 
 // adding the same values in different orders
-let bar2 = bar1 + 2
-print(bar2.value) // hunter2
+let b = a + 2
+print(b.value) // hunter2
 
-let bar3 = 2 + bar1
-print(bar3.value) // hunter2
+let c = 2 + a
+print(c.value) // hunter2
 
 ```
 
@@ -89,34 +89,113 @@ You can override this behavior by defining a position-sensitive overload, e.g. `
 
 ```javascript
 
-class Baz {
+class C {
     
     let value = ""
     
-    function Baz(string value) {
+    function C(string value) {
         this.value = value
     }
     
     // operator overloads
     function operator+(num n) {
-        return value + n
+        return C(value + n)
     }
     
-    // overloads num + Baz
+    // overloads num + C
     function +operator(num n) {
-        return n + value
+        return C(n + value)
     }
     
 }
 
-let baz1 = Baz("hunter")
+let c1 = C("hunter")
 
 // adding the same values in different orders
-let baz2 = baz1 + 2
-print(baz2) // hunter2
+let c2 = c1 + 2
+print(c2.value) // hunter2
 
-let baz3 = 2 + baz1
-print(baz3) // 2hunter
+let c3 = 2 + c1
+print(c3.value) // 2hunter
 
 ```
 
+If you only want to allow operator overloading for a specific order, you can either define a position sensitive overload with no return value so it can't be used, or you can just define a position sensitive overload instead of the default overload.
+
+Here is an example demonstrating both of these:
+
+```javascript
+
+class D {
+    
+    value = 0
+    
+    function D(num value) {
+        this.value = value
+    }
+    
+    function operator+(num n) {
+        return D(value + n)
+    }
+    
+    // has no return value and can't be used
+    function +operator(num n) {}
+
+}
+
+class E {
+    
+    value = 0
+    
+    function E(num value) {
+        this.value = value
+    }
+    
+    // only defines a position-sensitive overload
+    function +operator(num n) {
+        return E(n + value)
+    }
+
+}
+
+let d1 = D(0)
+
+let d2 = d1 + 2
+let d3 = 2 + d1 // error
+
+
+let e1 = E(0)
+
+let e2 = e1 + 2 // error
+let e3 = 2 + e1
+
+```
+
+Here is a list of every operator that can be overloaded:
+
+| Operator | Name                     | Definition              |
+|----------|--------------------------|-------------------------|
+| type()   | type cast                | `operator type ()`      |
+| ()       | function call            | `operator () (...)`     |
+| []       | array subscript          | `operator [] (param)`   |
+| **       | power                    | `operator ** (param)`   |
+| *        | multiplication           | `operator * (param)`    |
+| /        | division                 | `operator / (param)`    |
+| %        | modulus                  | `operator % (param)`    |
+| +        | addition                 | `operator + (param)`    |
+| -        | subtraction              | `operator - (param)`    |
+| <<       | left shift               | `operator << (param)`   |
+| >>       | right shift              | `operator >> (param)`   |
+| &        | bitwise AND              | `operator & (param)`    |
+| ^        | bitwise XOR              | `operator ^ (param)`    |
+| \|       | bitwise OR               | `operator \| (param)`   |
+| =        | assignment               | `operator = (param)`    |
+| ==       | equality                 | `operator == (param)`   |
+| <        | less than                | `operator < (param)`    |
+| <=       | less than or equal to    | `operator <= (param)`   |
+| >        | greater than             | `operator > (param)`    |
+| >=       | greater than or equal to | `operator >= (param)`   |
+
+\*Note: (...) denotes optional parameter(s)
+
+\*Note: overloading the type cast operator for boolean conversions (e.g. `operator bool`) will technically overload the `||`, `&&`, and `!` operators.
