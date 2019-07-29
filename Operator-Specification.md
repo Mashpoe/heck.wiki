@@ -16,6 +16,7 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 
 2:
 
+| Operator | Name                              | Syntax      |
 |----------|-----------------------------------|-------------|
 | ++prefix | prefix increment                  | `++a`       |
 | --	   | prefix decrement                  | `--a`       |     
@@ -24,50 +25,89 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 | ~	   | bitwise NOT (one's complement)    | `~a`        |
 
 3:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | *        | multiplication                    | `a * b`     |
 | /        | division                          | `a / b`     |
 | %        | modulo (remainder)                | `a % b`     |
 
 4:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | +        | addition                          | `a + b`     |
 | -        | subtraction                       | `a - b`     |
 
 5:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | <<       | bitwise left shift                | `a << b`    |
 | >>       | bitwise right shift               | `a >> b`    |
 
 6:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | &        | bitwise AND                       | `a & b`     |
 
 7:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | ^        | bitwise XOR                       | `a ^ b`     |
 
 8:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | \|       | bitwise OR (inclusive or)         | `a \| b`    |
 
 9:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | <        | less than                         | `a < b`     |
 | <=       | less than or equal to             | `a <= b`    |
 | >        | greater than                      | `a > b`     |
 | >=       | greater than or equal to          | `a >= b`    |
 
 10:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | ==       | equal to                          | `a == b`    |  
 | !=       | not equal to                      | `a != b`    |
 
 11:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | &&       | logical AND                       | `a && b`    |
 
 12:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | ^^       | logical XOR                       | `a ^^ b`    |
 
 12:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | \|\|     | logical OR                        | `a \|\| b`  |
 
 13:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | ?:       | ternary conditional               | `a ? b : c` |
 
 14:
+
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
 | =        | direct assignment                 | `a = b`     |
 | +=       | assignment by sum                 | `a += b`    |
 | -=       | assignment by difference          | `a -= b`    |
