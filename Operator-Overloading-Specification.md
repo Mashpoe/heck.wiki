@@ -72,7 +72,7 @@ print(b4.value) // hello56baz
 
 Operator overloads can also be position sensitive. In the above example, adding a number to a `Bar` object gives the same result no matter what order you put them in:
 
-```
+```javascript
 
 let bar1 = Bar("hunter")
 
