@@ -1,0 +1,80 @@
+Heck supports the operators that are common among the C-alike languages. Most of them can be [overloaded](https://github.com/Mashpoe/heck/wiki/Operator-Overloading-Specification).
+
+Here is a list of every operator in Heck, grouped in order of precedence:
+
+1:
+| Operator | Name                              | Syntax      |
+|----------|-----------------------------------|-------------|
+| ++       | postfix increment                 | `a++`       |
+| --       | postfix decrement                 | `a--`       |
+| type()   | type cast                         | `type(a)`   |
+| typeof() | type of                           | `typeof(a)` |
+| ()       | function call                     | `a(...)`    |
+| []       | array subscripting                | `a[b]`      |
+| .        | element selection by reference    | `a.b`       |
+
+2:
+| ++prefix | prefix increment                  | `++a`       |
+| --	   | prefix decrement                  | `--a`       |     
+| -	   | unary minus                       | `-a`        |
+| !	   | logical NOT                       | `!a`        |
+| ~	   | bitwise NOT (one's complement)    | `~a`        |
+
+3:
+| *        | multiplication                    | `a * b`     |
+| /        | division                          | `a / b`     |
+| %        | modulo (remainder)                | `a % b`     |
+
+4:
+| +        | addition                          | `a + b`     |
+| -        | subtraction                       | `a - b`     |
+
+5:
+| <<       | bitwise left shift                | `a << b`    |
+| >>       | bitwise right shift               | `a >> b`    |
+
+6:
+| &        | bitwise AND                       | `a & b`     |
+
+7:
+| ^        | bitwise XOR                       | `a ^ b`     |
+
+8:
+| \|       | bitwise OR (inclusive or)         | `a \| b`    |
+
+9:
+| <        | less than                         | `a < b`     |
+| <=       | less than or equal to             | `a <= b`    |
+| >        | greater than                      | `a > b`     |
+| >=       | greater than or equal to          | `a >= b`    |
+
+10:
+| ==       | equal to                          | `a == b`    |  
+| !=       | not equal to                      | `a != b`    |
+
+11:
+| &&       | logical AND                       | `a && b`    |
+
+12:
+| ^^       | logical XOR                       | `a ^^ b`    |
+
+12:
+| \|\|     | logical OR                        | `a \|\| b`  |
+
+13:
+| ?:       | ternary conditional               | `a ? b : c` |
+
+14:
+| =        | direct assignment                 | `a = b`     |
+| +=       | assignment by sum                 | `a += b`    |
+| -=       | assignment by difference          | `a -= b`    |
+| *=       | assignment by product             | `a *= b`    |
+| /=       | assignment by quotient            | `a /= b`    |
+| %=       | assignment by remainder           | `a %= b`    |
+| <<=      | assignment by bitwise left shift  | `a <<= b`   |
+| >>=      | assignment by bitwise right shift | `a >>= b`   |
+| &=       | assignment by bitwise AND         | `a &= b`    |
+| ^=       | assignment by bitwise XOR         | `a ^= b`    |
+| \|=      | assignment by bitwise OR          | `a \|= b`   |
+
+\*Note: In Heck, the bitwise operators `&` `^` and `|` have higher precedence than the equality operators. This is different from the precedence order in C and C++, among other languages, which has been subject to [criticism](https://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B#Criticism_of_bitwise_and_equality_operators_precedence) because it basically forces the user to put parentheses around bitwise operations in order to make any useful comparisons.
