@@ -9,7 +9,7 @@ class A {
     a = 0
     b = 0
 
-    function A(num a, num b) {
+    function A(int a, int b) {
         this.a = a
         this.b = b
     }
@@ -98,12 +98,12 @@ class C {
     }
     
     // operator overloads
-    function operator+(num n) {
+    function operator+(int n) {
         return C(value + n)
     }
     
-    // overloads num + C
-    function +operator(num n) {
+    // overloads int + C
+    function +operator(int n) {
         return C(n + value)
     }
     
@@ -130,16 +130,16 @@ class D {
     
     value = 0
     
-    function D(num value) {
+    function D(int value) {
         this.value = value
     }
     
-    function operator+(num n) {
+    function operator+(int n) {
         return D(value + n)
     }
     
     // has no return value and can't be used
-    function +operator(num n) {}
+    function +operator(int n) {}
 
 }
 
@@ -147,12 +147,12 @@ class E {
     
     value = 0
     
-    function E(num value) {
+    function E(int value) {
         this.value = value
     }
     
     // only defines a position-sensitive overload
-    function +operator(num n) {
+    function +operator(int n) {
         return E(n + value)
     }
 
