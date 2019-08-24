@@ -1,7 +1,5 @@
 # Heck
 
-Welcome to the heck wiki!
-
 Heck is a multi paradigm, statically typed, general purpose, compiled/JITed programming language with a C-style syntax.
 
 Heck is designed to be able to deduce types whenever possible. In most cases, the user should be able to program as if it were a dynamically-typed language.
@@ -15,7 +13,7 @@ Here is an example of some code written in Heck:
 ```javascript
 
 let a = 6
-let num b = 4 // explicit type declaration
+let int b = 4 // explicit type declaration
 
 // generic argument types; will be recompiled when different argument types are passed in
 function add(a, b) {
@@ -49,7 +47,7 @@ function add(a, b) {
 }
 
 // type-specific override
-function add(num a, num b) -> string {
+function add(int a, int b) -> string {
   return "" + (a + b)
 }
 
@@ -76,9 +74,9 @@ function bar(bool a) { // will not compile; this function returns both strings a
 }
 
 // you can make use of more complex generic functions with explicit type arguments:
-let d = add<num, string>(1, "2")
+let d = add<int, string>(1, "2")
 
-function add3<A, B>(A a, B b, num c) {
+function add3<A, B>(A a, B b, int c) {
   return a + b + c
 }
 
@@ -99,9 +97,9 @@ namespace foo.bar {
   
   class baz {
     
-    num a
+    int a
     
-    num b
+    int b
     
     private function random() // forward declaration
     
@@ -109,13 +107,13 @@ namespace foo.bar {
     
   private:
     
-    num e
+    int e
     
     // overrides the "private:" so public methods/variables can be associated with any private counterparts
-    public function add(num val) {
+    public function add(int val) {
       addCounter++
     }
-    num addCounter = 0
+    int addCounter = 0
     
   }
   
@@ -202,4 +200,3 @@ This is currently the only implementation of Heck, and while it's not yet finish
 This implementation is written in C, but since Heck is a compiled language, bootstrapping could be possible in the near future. This implementation will continue to be written in C in order to create a C api, and because there is no doubt that Heck is turing complete, there is no reason to rewrite the compiler in Heck any time soon.
 
 A bytecode implementation would also be suitable, but there is no reason not to JIT everything. An interactive shell would be compatible with JITed code as long as the syntax tree remains in memory.
-
