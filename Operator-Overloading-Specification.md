@@ -15,7 +15,7 @@ class A {
     }
     
     function operator+(A val) {
-        return A(a + val.a, b + val.b) // returns new Foo object
+        return A(a + val.a, b + val.b) // returns new A object
     }
 }
 
