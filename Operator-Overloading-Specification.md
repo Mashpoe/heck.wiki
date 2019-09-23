@@ -171,6 +171,56 @@ let e3 = 2 + e1
 
 ```
 
+The variations of the assignment operator (e.g. `+=`), as well as the `++` and `--` operators, can be overloaded to either modify the left hand operand or to assign a new value to it. If you overload one of these variations with a return type other than `void`, the left hand operand will be assigned to that return value. This is useful for immutable types such as strings.
+
+Here is an example:
+
+```
+class M { // mutable object
+    
+    int count = 0
+    function M(int count) {
+        this.count = count
+    }
+
+    function operator+=(M value) -> void { // explicit return type isn't necessary
+        this.count = value.count // modify the actual object
+    }
+}
+
+class I { // "immutable" type
+    
+    int count = 0
+    function I(int count) {
+        this.count = count
+    }
+    
+    function operator+=(I value) -> I { // explicit return type isn't necessary
+        return I(this.count + value.count)
+    }
+    
+}
+
+let m1 = M(5)
+let m2 = m1 // reference to the same object as m1
+let m3 = M(2)
+m2 += m3
+
+// both print 7 because the original object was modified
+print(m1.count) // 7
+print(m2.count) // 7
+
+let i1 = I(5)
+let i2 = i1 // reference to the same object as i1
+let i3 = I(2)
+i2 += i3 // i2 now references a new object
+
+// different values are printed because i2 now references a different object
+print(i1.count) // 5
+print(i2.count) // 7
+
+```
+
 Here is a list of every operator that can be overloaded:
 
 | Operator | Name                     | Definition              | Position Sensitive |
