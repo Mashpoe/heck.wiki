@@ -171,11 +171,11 @@ let e3 = 2 + e1
 
 ```
 
-The variations of the assignment operator (e.g. `+=`), as well as the `++` and `--` operators, can be overloaded to either modify the left hand operand or to assign a new value to it. If you overload one of these variations with a return type other than `void`, the left hand operand will be assigned to that return value. This is useful for immutable types such as strings.
+The variations of the assignment operator (e.g. `+=`), as well as the `++` and `--` operators, can be overloaded to either modify the left hand operand or to assign a new value to it. If you overload one of these variations with a return type other than `void`, the left hand operand will be assigned to that return value. This is useful for immutable types such as strings. Either way, an expression using one of these variations will always return the left hand operand after it gets modified or assigned, except for the post `++` and `--` operators, in which case the left hand operand is returned before modification.
 
 Here is an example:
 
-```
+```javascript
 class M { // mutable object
     
     int count = 0
@@ -248,4 +248,4 @@ Here is a list of every operator that can be overloaded:
 
 \*Note: (...) denotes optional parameter(s)
 
-\*Note: overloading the type cast operator for boolean conversions (e.g. `operator bool`) will technically overload the `||`, `&&`, and `!` operators.
+\*Note: overloading the type cast operator for boolean conversions (e.g. `operator bool`) will technically overload the `!`, `&&`, `^^`, and `||` operators.
