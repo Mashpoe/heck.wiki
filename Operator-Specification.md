@@ -92,19 +92,19 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 |----------|-----------------------------------|-------------|
 | ^^       | logical XOR                       | `a ^^ b`    |
 
-12:
+13:
 
 | Operator | Name                              | Syntax      |
 |----------|-----------------------------------|-------------|
 | \|\|     | logical OR                        | `a \|\| b`  |
 
-13:
+14:
 
 | Operator | Name                              | Syntax      |
 |----------|-----------------------------------|-------------|
 | ?:       | ternary conditional               | `a ? b : c` |
 
-14:
+15:
 
 | Operator | Name                              | Syntax      |
 |----------|-----------------------------------|-------------|
