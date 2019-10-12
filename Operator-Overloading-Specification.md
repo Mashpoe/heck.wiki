@@ -85,7 +85,7 @@ print(c.value) // hunter2
 
 ```
 
-You can override this behavior by defining a position-sensitive overload, e.g. `+operator` instead of `operator+`:
+You can override this behavior by defining a position-sensitive overload, e.g. `operator:+` of `operator+:` instead of just `operator+`:
 
 ```javascript
 
@@ -102,8 +102,8 @@ class C {
         return C(value + n)
     }
     
-    // overloads int + C
-    function +operator(int n) {
+    // overrides int + C
+    function operator:+(int n) {
         return C(n + value)
     }
     
@@ -119,10 +119,7 @@ let c3 = 2 + c1
 print(c3.value) // 2hunter
 
 ```
-
-If you only want to allow operator overloading for a specific order, you can either define a position sensitive overload with no return value so it can't be used, or you can just define a position sensitive overload instead of the default overload.
-
-Here is an example demonstrating both of these:
+When overloading a binary operator (an operator with two operands), you don't always have support both sides. Using only one position sensitive operator is perfectly fine, but you may get an error if you try to use the operator from the other side depending on the type of operator and the other operand's overloads:
 
 ```javascript
 
@@ -134,12 +131,9 @@ class D {
         this.value = value
     }
     
-    function operator+(int n) {
+    function operator:+(int n) {
         return D(value + n)
     }
-    
-    // has no return value and can't be used
-    function +operator(int n) {}
 
 }
 
@@ -151,8 +145,7 @@ class E {
         this.value = value
     }
     
-    // only defines a position-sensitive overload
-    function +operator(int n) {
+    function operator+:(int n) {
         return E(n + value)
     }
 
