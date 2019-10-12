@@ -164,7 +164,7 @@ let e3 = 2 + e1
 
 ```
 
-The variations of the assignment operator (e.g. `+=`), as well as the `++` and `--` operators, can be overloaded to either modify the left hand operand or to assign a new value to it. If you overload one of these variations with a return type other than `void`, the left hand operand will be assigned to that return value. This is useful for immutable types such as strings. Either way, an expression using one of these variations will always return the left hand operand after it gets modified or assigned, except for the post `++` and `--` operators, in which case the left hand operand is returned before modification.
+The variations of the assignment operator (e.g. `+=`), as well as the `++` and `--` operators, can be overloaded to either modify the left hand operand or to assign a new value to it. If you overload one of these variations with a return type other than `void`, the left hand operand will be assigned to that return value. This is useful for immutable types such as strings. Either way, an expression using one of these variations will always return the left hand operand after it gets modified or assigned, except for the post `++` and `--` operators, in which case the left hand operand is returned before modification when there is no return value.
 
 Here is an example:
 
@@ -237,17 +237,17 @@ Here is a list of every operator that can be overloaded:
 | <=       | less than or equal to             | `operator <= (param)`  | yes                |
 | >        | greater than                      | `operator > (param)`   | yes                |
 | >=       | greater than or equal to          | `operator >= (param)`  | yes                |
-| =        | direct assignment                 | `operator = (param)`   | yes                |
-| +=       | assignment by sum                 | `operator += (param)`  | yes                |
-| -=       | assignment by difference          | `operator -= (param)`  | yes                |
-| *=       | assignment by product             | `operator *= (param)`  | yes                |
-| /=       | assignment by quotient            | `operator /= (param)`  | yes                |
-| %=       | assignment by remainder           | `operator %= (param)`  | yes                |
-| <<=      | assignment by bitwise left shift  | `operator <<= (param)` | yes                |
-| >>=      | assignment by bitwise right shift | `operator >>= (param)` | yes                |
-| &=       | assignment by bitwise AND         | `operator &= (param)`  | yes                |
-| ^=       | assignment by bitwise XOR         | `operator ^= (param)`  | yes                |
-| \|=      | assignment by bitwise OR          | `operator \|= (param)` | yes                |
+| =        | direct assignment                 | `operator = (param)`   | no                 |
+| +=       | assignment by sum                 | `operator += (param)`  | no                 |
+| -=       | assignment by difference          | `operator -= (param)`  | no                 |
+| *=       | assignment by product             | `operator *= (param)`  | no                 |
+| /=       | assignment by quotient            | `operator /= (param)`  | no                 |
+| %=       | assignment by remainder           | `operator %= (param)`  | no                 |
+| <<=      | assignment by bitwise left shift  | `operator <<= (param)` | no                 |
+| >>=      | assignment by bitwise right shift | `operator >>= (param)` | no                 |
+| &=       | assignment by bitwise AND         | `operator &= (param)`  | no                 |
+| ^=       | assignment by bitwise XOR         | `operator ^= (param)`  | no                 |
+| \|=      | assignment by bitwise OR          | `operator \|= (param)` | no                 |
 
 \*Note: (...) denotes optional parameter(s)
 
