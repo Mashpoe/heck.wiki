@@ -6,7 +6,7 @@ Here is an example of how a reference works:
 class int_arr {
     
     // initialize int array to 0
-    int[] arr[64] = 0;
+    int[] arr = int[64]; // array syntax is subject to change
 
     function operator[](int index) -> int& { // int& is a reference to an int
         return arr[index]; // returns a reference to the specified element
