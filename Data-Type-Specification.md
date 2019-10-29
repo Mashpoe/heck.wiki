@@ -22,8 +22,6 @@ let int num = add(1, 2)
 
 # Type Casting
 
-let obj<a> a2 = obj()
-
 Heck also supports something similar to a c-style cast, but it uses angle brackets (e.g. `<type>val`) instead of parentheses (e.g. `(type)val`).
 
 Angle brackets were chosen because they are already associated with type arguments, it makes it easier for the parser (as the parser doesn't necessarily expect a type when it sees an opening parenthesis), and it's easier to read.
