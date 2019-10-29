@@ -8,7 +8,6 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 |----------|-----------------------------------|-------------|
 | ++       | postfix increment                 | `a++`       |
 | --       | postfix decrement                 | `a--`       |
-| type()   | type cast                         | `type(a)`   |
 | typeof() | type of                           | `typeof(a)` |
 | ()       | function call                     | `a(...)`    |
 | []       | array subscripting                | `a[b]`      |
@@ -23,6 +22,7 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 | -	   | unary minus                       | `-a`        |
 | !	   | logical NOT                       | `!a`        |
 | ~	   | bitwise NOT (one's complement)    | `~a`        |
+| <type>   | type cast                         | `<type>a`   |
 
 3:
 
