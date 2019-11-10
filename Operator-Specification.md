@@ -4,14 +4,16 @@ Here is a list of every operator in Heck, grouped in order of precedence:
 
 1:
 
-| Operator | Name                              | Syntax      |
-|----------|-----------------------------------|-------------|
-| ++       | postfix increment                 | `a++`       |
-| --       | postfix decrement                 | `a--`       |
-| typeof() | type of                           | `typeof(a)` |
-| ()       | function call                     | `a(...)`    |
-| []       | array subscripting                | `a[b]`      |
-| .        | element selection by reference    | `a.b`       |
+| Operator | Name                                | Syntax      |
+|----------|-------------------------------------|-------------|
+| ++       | postfix increment                   | `a++`       |
+| --       | postfix decrement                   | `a--`       |
+| typeof() | type of                             | `typeof(a)` |
+| ()       | function call                       | `a(...)`    |
+| []       | array subscripting                  | `a[b]`      |
+| ?[]      | null conditional array subscripting | `a?[b]`     |
+| .        | member access                       | `a.b`       |
+| ?.       | null conditional member access      | `a?.b`      |
 
 2:
 
